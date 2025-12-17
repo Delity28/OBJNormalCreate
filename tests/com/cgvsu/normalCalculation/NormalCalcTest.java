@@ -1,8 +1,8 @@
-package com.cgvsu.objreader;
+package com.cgvsu.normalCalculation;
 
 import com.cgvsu.math.Vector3f;
 import com.cgvsu.model.Polygon;
-import com.cgvsu.normalCalculation.VectorMultiply;
+import com.cgvsu.normalCalculation.NormalCalculator;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -58,7 +58,7 @@ class NormalCalcTest {
         Vector3f v3 = new Vector3f(0,0,1);
         Polygon poly = new Polygon();
         poly.setVertexIndices( new ArrayList<Integer>(Arrays.asList(0,1,2)));
-        Vector3f nrm = VectorMultiply.calculatePolygonNormal(poly, Arrays.asList(v1,v2,v3));
+        Vector3f nrm = NormalCalculator.calculatePolygonNormal(poly, Arrays.asList(v1,v2,v3));
 
         // Теоретически нормаль (1,1,1) ->  sqrt(1/3) * (1,1,1) после нормализации
         float oneOverSqrt3 = (float)(1.0/Math.sqrt(3));
@@ -74,7 +74,7 @@ class NormalCalcTest {
         Vector3f v3 = new Vector3f(0,0,0);
         Polygon poly = new Polygon();
         poly.setVertexIndices(new ArrayList<Integer>(Arrays.asList(0,1,2)));
-        Vector3f nrm = VectorMultiply.calculatePolygonNormal(poly, Arrays.asList(v1,v2,v3));
+        Vector3f nrm = NormalCalculator.calculatePolygonNormal(poly, Arrays.asList(v1,v2,v3));
         float ref = (float)(1.0/Math.sqrt(3));
         float sign = Math.signum(nrm.getX() == 0 ? 1f : nrm.getX()); // для cases ±0, не NaN
         assertEquals(ref * sign, nrm.getX(), 1e-4);
@@ -82,5 +82,4 @@ class NormalCalcTest {
         assertEquals(ref * sign, nrm.getZ(), 1e-4);
     }
 
-    // Можно добавить тест-обёртку для простых моделей, см. далее
 }
